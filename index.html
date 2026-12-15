@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeTrigger | Touchless Gesture Shortcuts</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-mark">VT</div>
+      <div><p class="eyebrow">TOUCHLESS INTERACTION</p><h1>VibeTrigger</h1></div>
+      <span class="status" id="status">Camera not started</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">GESTURE-POWERED SHORTCUT ACTIVATION</p>
+      <h2>Control your experience<br><span>with a simple gesture.</span></h2>
+      <p class="sub">Show a hand gesture, hold it steadily, and let VibeTrigger recognise it.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="video-panel">
+        <div class="panel-heading"><h3>Live camera</h3><span class="live-dot"></span></div>
+        <div class="video-wrap">
+          <video id="webcam" autoplay playsinline muted></video>
+          <div class="camera-placeholder" id="placeholder"><div class="camera-icon">◎</div><p>Your camera preview will appear here</p></div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="controls">
+          <button id="startBtn" class="primary">Start camera</button>
+          <button id="stopBtn" class="secondary" disabled>Stop camera</button>
+        </div>
+        <p class="hint">Allow camera permission when your browser asks.</p>
+      </div>
+
+      <div class="side-panel">
+        <div class="panel-card">
+          <p class="eyebrow">CURRENT GESTURE</p>
+          <div class="gesture-name" id="gestureName">Waiting…</div>
+          <p class="muted" id="gestureHint">Start the camera and show one hand.</p>
+        </div>
+        <div class="panel-card">
+          <div class="panel-heading"><h3>Hold duration</h3><strong><span id="durationValue">2</span>s</strong></div>
+          <input id="duration" type="range" min="1" max="5" value="2">
+          <div class="range-labels"><span>1 sec</span><span>5 sec</span></div>
+        </div>
+        <div class="panel-card progress-card">
+          <div class="panel-heading"><h3>Activation progress</h3><strong id="progressText">0%</strong></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <p class="muted" id="progressHint">Hold a recognised gesture to begin.</p>
+        </div>
+        <div class="panel-card action-card">
+          <p class="eyebrow">ACTION AREA</p>
+          <div class="action-icon" id="actionIcon">✦</div>
+          <h3 id="actionTitle">Ready when you are</h3>
+          <p class="muted" id="actionMessage">Your activation result will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gesture-guide">
+      <div class="panel-heading"><div><p class="eyebrow">SUPPORTED INPUTS</p><h3>Try these gestures</h3></div></div>
+      <div class="gesture-grid">
+        <div class="gesture-item"><span>👍</span><b>Thumbs Up</b><small>Thumb_Up</small></div>
+        <div class="gesture-item"><span>✌️</span><b>Peace Sign</b><small>Victory</small></div>
+        <div class="gesture-item"><span>✋</span><b>Open Palm</b><small>Open_Palm</small></div>
+        <div class="gesture-item"><span>✊</span><b>Closed Fist</b><small>Closed_Fist</small></div>
+      </div>
+    </section>
+    <footer>VibeTrigger · AI-based touchless shortcut activation · Camera processing runs in your browser</footer>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
